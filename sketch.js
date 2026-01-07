@@ -18,16 +18,22 @@ function preload() {
 }
 
 function setup() {
-  createCanvas(640, 480);
+  createCanvas(windowWidth, windowHeight);
+
   video = createCapture(VIDEO);
-  video.size(640, 480);
+  video.size(windowWidth, windowHeight);
   video.hide();
+
   handPose.detectStart(video, gotHands);
 }
 
 function draw() {
 
-  image(video, 0, 0, width, height);
+    push();
+    translate(width, 0);
+    scale(-1, 1);
+    image(video, 0, 0, width, height);
+    pop();
 
   for (let i = shapes.length - 1; i >= 0; i--) {
     shapes[i].life--;
@@ -46,7 +52,7 @@ function draw() {
       if (h.handedness === 'Left') {
         shapes.push({
           type: 'circle',
-          x: index.x,
+          x: width - index.x,
           y: index.y,
           size: random(20, 40),
           color: random(brightColors),
@@ -57,7 +63,7 @@ function draw() {
       else if (h.handedness === 'Right') {
         shapes.push({
           type: 'star',
-          x: index.x,
+          x: width - index.x,
           y: index.y,
           size: random(10, 20),
           color: random(brightColors),
@@ -95,4 +101,8 @@ function drawStar(x, y, radius1, radius2, npoints) {
 
 function gotHands(results) {
   hands = results;
+}
+ function windowResized() {
+  resizeCanvas(windowWidth, windowHeight);
+  video.size(windowWidth, windowHeight);
 }
